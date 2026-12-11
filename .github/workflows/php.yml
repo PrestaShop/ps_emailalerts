@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3.1.0
+        uses: actions/checkout@v7.0.1
 
       - name: PHP syntax checker 7.1
         uses: prestashop/github-action-php-lint/7.1@master
@@ -67,7 +67,7 @@ jobs:
             php-stan-version: '^2.1'
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7.0.1
         with:
           path: ${{ github.event.repository.name }}
       
