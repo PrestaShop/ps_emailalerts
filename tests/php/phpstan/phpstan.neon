@@ -1,14 +1,8 @@
+# Base PHPStan configuration for the module, included by the version-specific configs.
+# The shared action merges vendor/prestashop/php-dev-tools/phpstan/ps-module-extension.neon
+# and passes the analysed paths (ps_emailalerts.php, controllers/, upgrade/) on the command line.
 parameters:
-  paths:
-    - ../../../upgrade
-    - ../../../controllers
   scanFiles:
-    - ../../../ps_emailalerts.php
     - ../../../MailAlert.php
-
-  reportUnmatchedIgnoredErrors: false
-  level: 5
-
-  ignoreErrors:
-    - '#Unreachable statement \- code above always terminates\.#'
-    - '#deprecated#'
+  parallel:
+    maximumNumberOfProcesses: 1
