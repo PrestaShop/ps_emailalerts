@@ -44,39 +44,76 @@ jobs:
         with:
           php-version: '8.1'
 
-  phpstan:
-    name: PHPStan
+  # Run PHPStan against the module (PrestaShop 8.2, PHP 7.4 - 8.1)
+  phpstan-74-81:
+    name: PHPStan (PHP 7.4 - 8.1)
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        include:
-          - presta-version: '1.7.7.8'
-            php-version: '7.1'
-            php-stan-version: '^0.12'
-          - presta-version: '1.7.8.11'
-            php-version: '7.4'
-            php-stan-version: '^2.1'
-          - presta-version: '8.0.5'
-            php-version: '7.4'
-            php-stan-version: '^2.1'
-          - presta-version: '9.0.3'
-            php-version: '8.1'
-            php-stan-version: '^2.1'
-          - presta-version: 'develop'
-            php-version: '8.1'
-            php-stan-version: '^2.1'
+        presta_version: ['8.2.x']
+        php_version: ['7.4', '8.1']
+      fail-fast: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           path: ${{ github.event.repository.name }}
-      
-      - uses: PrestaShop/.github/.github/actions/php-ci/phpstan@master
+
+      - name: Run PHPStan
+        uses: PrestaShop/.github/.github/actions/php-ci/phpstan@master
         with:
-          php-version: ${{ matrix.php-version }}
-          presta-version: ${{ matrix.presta-version }}
+          php-version: ${{ matrix.php_version }}
+          presta-version: ${{ matrix.presta_version }}
           module-name: ${{ github.event.repository.name }}
           phpstan-level: '5'
-          phpstan-config: 'tests/php/phpstan/phpstan-${{ matrix.presta-version }}.neon'
-          phpstan-version: ${{ matrix.php-stan-version }}
+          phpstan-config: tests/php/phpstan/phpstan-${{ matrix.presta_version }}.neon
+          phpstan-version: '^0.12'
           composer-version: '2.2.18'
+
+  # Run PHPStan against the module (PrestaShop 9.0, PHP 8.1 - 8.4)
+  phpstan-81-84:
+    name: PHPStan (PHP 8.1 - 8.4)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        presta_version: ['9.0.3']
+        php_version: ['8.1', '8.4']
+      fail-fast: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          path: ${{ github.event.repository.name }}
+
+      - name: Run PHPStan
+        uses: PrestaShop/.github/.github/actions/php-ci/phpstan@master
+        with:
+          php-version: ${{ matrix.php_version }}
+          presta-version: ${{ matrix.presta_version }}
+          module-name: ${{ github.event.repository.name }}
+          phpstan-level: '5'
+          phpstan-config: tests/php/phpstan/phpstan-${{ matrix.presta_version }}.neon
+
+  # Run PHPStan against the module (PrestaShop 9.1+, PHP 8.1 - 8.5)
+  phpstan:
+    name: PHPStan (PHP 8.1 - 8.5)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        presta_version: ['9.1.5', '9.2.x', 'develop']
+        php_version: ['8.1', '8.5']
+      fail-fast: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          path: ${{ github.event.repository.name }}
+
+      - name: Run PHPStan
+        uses: PrestaShop/.github/.github/actions/php-ci/phpstan@master
+        with:
+          php-version: ${{ matrix.php_version }}
+          presta-version: ${{ matrix.presta_version }}
+          module-name: ${{ github.event.repository.name }}
+          phpstan-level: '5'
+          phpstan-config: tests/php/phpstan/phpstan-${{ matrix.presta_version }}.neon
