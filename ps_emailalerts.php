@@ -73,7 +73,7 @@ class Ps_EmailAlerts extends Module
         $this->displayName = $this->trans('Mail alerts', [], 'Modules.Emailalerts.Admin');
         $this->description = $this->trans('Make your everyday life easier, handle mail alerts about stock and orders, addressed to you as well as your customers.', [], 'Modules.Emailalerts.Admin');
         $this->ps_versions_compliancy = [
-            'min' => '1.7.7.0',
+            'min' => '8.2.0',
             'max' => _PS_VERSION_,
         ];
     }
@@ -385,7 +385,6 @@ class Ps_EmailAlerts extends Module
         $context = Context::getContext();
         $id_lang = (int) $context->language->id;
         $locale = $context->language->getLocale();
-        // We use use static method from current class to prevent retro compatibility issues with PrestaShop < 1.7.7
         $contextLocale = static::getContextLocale($context);
 
         $orderShipmentService = null;
@@ -1120,7 +1119,6 @@ class Ps_EmailAlerts extends Module
                 'input' => [
                     [
                         'type' => 'switch',
-                        'is_bool' => true, // retro compat 1.5
                         'label' => $this->trans('Product availability', [], 'Modules.Emailalerts.Admin'),
                         'name' => 'MA_CUSTOMER_QTY',
                         'desc' => $this->trans('Give the customer the option of receiving a notification when an out of stock product is available again.', [], 'Modules.Emailalerts.Admin'),
@@ -1139,7 +1137,6 @@ class Ps_EmailAlerts extends Module
                     ],
                     [
                         'type' => 'switch',
-                        'is_bool' => true, // retro compat 1.5
                         'label' => $this->trans('Order edit', [], 'Modules.Emailalerts.Admin'),
                         'name' => 'MA_ORDER_EDIT',
                         'desc' => $this->trans('Send a notification to the customer when an order is edited.', [], 'Modules.Emailalerts.Admin'),
@@ -1168,7 +1165,6 @@ class Ps_EmailAlerts extends Module
         $inputs = [
             [
                 'type' => 'switch',
-                'is_bool' => true, // retro compat 1.5
                 'label' => $this->trans('New order', [], 'Modules.Emailalerts.Admin'),
                 'name' => 'MA_MERCHANT_ORDER',
                 'desc' => $this->trans('Receive a notification when an order is placed.', [], 'Modules.Emailalerts.Admin'),
@@ -1194,7 +1190,6 @@ class Ps_EmailAlerts extends Module
             ],
             [
                 'type' => 'switch',
-                'is_bool' => true, // retro compat 1.5
                 'label' => $this->trans('Out of stock', [], 'Modules.Emailalerts.Admin'),
                 'name' => 'MA_MERCHANT_OOS',
                 'desc' => $this->trans('Receive a notification if the available quantity of a product is below the following threshold.', [], 'Modules.Emailalerts.Admin'),
@@ -1230,7 +1225,6 @@ class Ps_EmailAlerts extends Module
         if (Configuration::get('PS_ADVANCED_STOCK_MANAGEMENT')) {
             $inputs[] = [
                 'type' => 'switch',
-                'is_bool' => true, // retro compat 1.5
                 'label' => $this->trans('Coverage warning', [], 'Modules.Emailalerts.Admin'),
                 'name' => 'MA_MERCHANT_COVERAGE',
                 'desc' => $this->trans('Receive a notification when a product has insufficient coverage.', [], 'Modules.Emailalerts.Admin'),
@@ -1258,7 +1252,6 @@ class Ps_EmailAlerts extends Module
 
         $inputs[] = [
             'type' => 'switch',
-            'is_bool' => true, // retro compat 1.5
             'label' => $this->trans('Returns', [], 'Modules.Emailalerts.Admin'),
             'name' => 'MA_RETURN_SLIP',
             'desc' => $this->trans('Receive a notification when a customer requests a merchandise return.', [], 'Modules.Emailalerts.Admin'),
